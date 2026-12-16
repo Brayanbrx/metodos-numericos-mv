@@ -10,9 +10,9 @@
 | Tipo | Aplicación web SPA |
 | Lenguaje | TypeScript |
 | Arquitectura | Clean Architecture simplificada, tres capas |
-| Despliegue | Azure Static Web Apps (plan Free, sujeto a disponibilidad y cuotas) |
+| Despliegue | Vercel (plan Hobby): https://metodos-numericos-app-seven.vercel.app — el plan original proponía Azure Static Web Apps (sección 15) |
 | Esfuerzo estimado | 13 horas efectivas, aproximadamente 3 jornadas |
-| Estado | En desarrollo: F0 a F3 completadas; siguiente fase F4 |
+| Estado | Versión 1.0: F0 a F5 completadas |
 
 ## 1. Descripción y justificación
 
@@ -489,7 +489,7 @@ El objetivo es completar una primera versión funcional con aproximadamente 13 h
 
 ### F0 — Configuración y arquitectura (1 hora)
 
-- [x] Crear repositorio GitHub: se usa `metodos-numericos`, con la aplicación en la carpeta `hilbertlab/`.
+- [x] Crear repositorio GitHub: se usa `metodos-numericos-mv`, con la aplicación en la carpeta `hilbertlab/`.
 - [x] Inicializar React + TypeScript + Vite.
 - [x] Instalar y configurar las dependencias seleccionadas.
 - [x] Crear estructura de carpetas, rutas y layout inicial.
@@ -539,11 +539,11 @@ El objetivo es completar una primera versión funcional con aproximadamente 13 h
 
 ### F4 — Documentación y pruebas finales (2,5 horas)
 
-- [ ] Redactar documentación a partir de la implementación real.
-- [ ] Integrar su visualización dentro de la aplicación.
-- [ ] Completar pruebas matemáticas hasta N=10.
-- [ ] Revisar navegación, responsive, precisión y mensajes.
-- [ ] Completar README, referencias y manual de usuario.
+- [x] Redactar documentación a partir de la implementación real: `docs/DOCUMENTACION.md`, con los 14 capítulos de la sección 12 y resultados obtenidos con la aplicación.
+- [x] Integrar su visualización dentro de la aplicación: la página Documentación convierte el Markdown con `marked` y las fórmulas con KaTeX.
+- [x] Completar pruebas matemáticas hasta N=10 (153 pruebas aprobadas).
+- [x] Revisar navegación, responsive, precisión y mensajes (escritorio y celular, sin errores de consola).
+- [x] Completar README, referencias y manual de usuario.
 
 **Entregable:** versión candidata con documentación y pruebas.
 
@@ -551,12 +551,14 @@ El objetivo es completar una primera versión funcional con aproximadamente 13 h
 
 ### F5 — Despliegue (1 hora)
 
-- [ ] Crear recurso Azure Static Web Apps.
-- [ ] Conectar el repositorio y rama `main`.
-- [ ] Configurar pipeline y fallback de rutas.
-- [ ] Ejecutar compilación, pruebas y despliegue.
-- [ ] Verificar HTTPS, navegación y cálculos en producción.
-- [ ] Registrar la URL pública real en README y documentación.
+Se publicó en Vercel en lugar de Azure Static Web Apps, por ser más simple para un sitio estático (sección 15.5).
+
+- [x] Crear el proyecto en Vercel (plan Hobby).
+- [x] Conectar el repositorio y rama `main`, con Root Directory `hilbertlab`.
+- [x] Configurar la compilación (preset Vite) y el fallback de rutas (`vercel.json`).
+- [x] Ejecutar compilación y despliegue. Las pruebas se ejecutan localmente con `npm test`; la compilación de Vercel no las ejecuta.
+- [x] Verificar HTTPS, navegación y recarga de rutas internas en producción.
+- [x] Registrar la URL pública real en README y documentación.
 
 **Entregable:** aplicación pública lista para defensa.
 
@@ -592,7 +594,7 @@ El contenido debe ser comprensible para un docente de Métodos Numéricos y para
 | 8. Visualización | Cómo se construye y cómo se interpreta cada gráfico. |
 | 9. Análisis numérico | Experimentos de redondeo/truncamiento, métricas y resultados reales. |
 | 10. Pruebas | Casos, referencias, tolerancias, resultados y limitaciones reales. |
-| 11. Despliegue | Configuración de Azure, GitHub Actions y URL publicada. |
+| 11. Despliegue | Configuración de Vercel y URL publicada. |
 | 12. Manual de usuario | Uso de la calculadora, gráficos y análisis. |
 | 13. Conclusiones | Aprendizajes, alcance, limitaciones y posibles mejoras. |
 | 14. Bibliografía | Referencias matemáticas y documentación tecnológica consultada. |
@@ -694,6 +696,8 @@ No fijar versiones arbitrarias sin comprobar compatibilidad. Registrar las versi
 
 ## 15. Despliegue en Microsoft Azure
 
+> La aplicación terminó publicándose en **Vercel** (sección 15.5). Esta sección conserva la configuración planificada para Azure por si se quisiera usar más adelante; `public/staticwebapp.config.json` sigue en el repositorio.
+
 ### 15.1. Servicio elegido
 
 Azure Static Web Apps es adecuado porque HilbertLab genera archivos HTML, CSS y JavaScript y ejecuta todos los cálculos en el navegador. No necesita Azure Container Apps, App Service, máquina virtual ni base de datos.
@@ -708,7 +712,7 @@ Se propone el plan Free. El costo previsto de alojamiento es 0 USD si el recurso
 | Nombre | `hilbertlab` (ajustar si no está disponible) |
 | Plan | Free |
 | Origen | GitHub |
-| Repositorio | `metodos-numericos` |
+| Repositorio | `metodos-numericos-mv` |
 | Rama | `main` |
 | Build preset | Custom |
 | App location | `/hilbertlab` (la aplicación está en una subcarpeta del repositorio) |
@@ -749,6 +753,19 @@ flowchart LR
     D --> E[Navegador HTTPS]
 ```
 
+### 15.5. Publicación real en Vercel
+
+| Ajuste | Valor |
+|---|---|
+| Plan | Hobby (gratuito) |
+| Repositorio | `metodos-numericos-mv`, rama `main` |
+| Root Directory | `hilbertlab` |
+| Framework | Vite (`npm run build`, salida `dist`) |
+| Rutas | `vercel.json` reescribe toda ruta a `index.html` |
+| URL | https://metodos-numericos-app-seven.vercel.app |
+
+Cada `git push` a `main` que cambia archivos de `hilbertlab/` genera un despliegue nuevo con HTTPS.
+
 ## 16. Preparación para la defensa
 
 Ejemplo de demostración de 5 minutos:
@@ -766,16 +783,16 @@ Pregunta clave: ¿por qué usar una matriz de Hilbert? Porque permite estudiar l
 
 ## 17. Entregables y definición de terminado
 
-- [ ] Código fuente organizado en tres capas y publicado en GitHub.
-- [ ] Generador de Hilbert N × N, con rango inicial 1–10.
-- [ ] Todas las operaciones matriciales incluidas en el alcance.
-- [ ] Procedimiento didáctico y fórmulas visibles.
-- [ ] Tres gráficos funcionales.
-- [ ] Laboratorio de precisión, errores y condicionamiento.
-- [ ] Pruebas matemáticas automatizadas aprobadas.
-- [ ] Documentación técnica integrada y archivo Markdown fuente.
-- [ ] README con instrucciones de instalación y ejecución.
-- [ ] Aplicación pública en Azure con URL verificada.
+- [x] Código fuente organizado en tres capas y publicado en GitHub.
+- [x] Generador de Hilbert N × N, con rango inicial 1–10.
+- [x] Todas las operaciones matriciales incluidas en el alcance.
+- [x] Procedimiento didáctico y fórmulas visibles.
+- [x] Tres gráficos funcionales.
+- [x] Laboratorio de precisión, errores y condicionamiento.
+- [x] Pruebas matemáticas automatizadas aprobadas.
+- [x] Documentación técnica integrada y archivo Markdown fuente.
+- [x] README con instrucciones de instalación y ejecución.
+- [x] Aplicación pública con URL verificada (Vercel).
 
 No considerar terminada la versión 1.0 hasta que las pruebas y el despliegue hayan sido comprobados. Las casillas marcadas en la sección 11 corresponden a tareas completadas y verificadas; las demás siguen pendientes.
 
@@ -804,6 +821,6 @@ Consultar estas referencias durante la implementación y completar la bibliograf
 - La presentación de fracciones originales y las referencias con BigInt son exactas; los algoritmos generales de la aplicación trabajan en aritmética decimal de alta precisión, no en aritmética racional exacta.
 - El método de la adjunta se elige para reutilizar operaciones didácticas; no se propone como algoritmo óptimo de inversión para grandes matrices.
 - La estimación de 13 horas es orientativa. Si la configuración de dependencias o el acceso a Azure requiere trabajo adicional, ajustar el cronograma sin reducir los controles matemáticos esenciales.
-- Las versiones exactas de las dependencias, la disponibilidad del plan gratuito, la URL de producción y los resultados de pruebas aún no se han verificado: se definirán durante las fases correspondientes.
+- Las versiones de las dependencias están fijadas en `package-lock.json`; la URL de producción y los resultados de las pruebas se registran en README y en `docs/DOCUMENTACION.md`.
 
-**Siguiente acción:** comenzar la F4 (documentación y pruebas finales) y utilizar sus criterios de cierre para avanzar fase por fase.
+**Siguiente acción:** versión 1.0 terminada. Preparar la defensa siguiendo la sección 16.

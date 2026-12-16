@@ -1,16 +1,19 @@
 import { Suspense, useState } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
-import { LoaderCircle, Menu, Sigma, X } from 'lucide-react'
+import { LoaderCircle, Menu, X } from 'lucide-react'
 import { NAV_ITEMS } from '../../navigation'
 import { CreditsBar } from './CreditsBar'
 
+/** Logotipo tipográfico: Hₙ, la matriz de Hilbert de orden n, junto al nombre. */
 function Brand() {
   return (
-    <NavLink to="/" className="flex items-center gap-2 text-white">
-      <span className="grid size-8 place-items-center rounded-md bg-white/10">
-        <Sigma className="size-5" aria-hidden="true" />
+    <NavLink to="/" className="flex items-baseline gap-2.5 text-white" aria-label="HilbertLab, inicio">
+      <span aria-hidden="true" className="font-mono text-2xl leading-none font-semibold">
+        H<span className="relative top-1 ml-px text-base text-accent-on-ink">n</span>
       </span>
-      <span className="text-lg font-semibold tracking-tight">HilbertLab</span>
+      <span className="text-lg font-semibold tracking-tight">
+        Hilbert<span className="font-normal text-on-ink-muted">Lab</span>
+      </span>
     </NavLink>
   )
 }
@@ -26,7 +29,7 @@ function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
             onClick={onNavigate}
             className={({ isActive }) =>
               `flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors ${
-                isActive ? 'bg-white text-blue-950' : 'text-blue-100 hover:bg-white/10 hover:text-white'
+                isActive ? 'bg-white text-ink' : 'text-on-ink hover:bg-white/10 hover:text-white'
               }`
             }
           >
@@ -47,24 +50,24 @@ export function AppLayout() {
   const closeMenu = () => setMenuOpenAt(null)
 
   return (
-    <div className="min-h-dvh bg-slate-50 text-slate-800 lg:flex">
+    <div className="min-h-dvh bg-canvas text-body lg:flex">
       {/* Barra lateral (escritorio) */}
-      <aside className="hidden w-64 shrink-0 flex-col gap-8 bg-blue-950 px-4 py-6 lg:sticky lg:top-0 lg:flex lg:h-dvh">
+      <aside className="hidden w-64 shrink-0 flex-col gap-8 bg-ink px-4 py-6 lg:sticky lg:top-0 lg:flex lg:h-dvh">
         <Brand />
         <nav aria-label="Navegación principal">
           <NavLinks />
         </nav>
-        <p className="mt-auto text-xs text-blue-300">Métodos Numéricos · Unidad 3</p>
+        <p className="mt-auto text-xs text-on-ink-muted">Métodos Numéricos · Unidad 3</p>
       </aside>
 
       {/* Barra superior (móvil) */}
-      <header className="sticky top-0 z-20 bg-blue-950 lg:hidden">
+      <header className="sticky top-0 z-20 bg-ink lg:hidden">
         <div className="flex items-center justify-between px-4 py-3">
           <Brand />
           <button
             type="button"
             onClick={() => setMenuOpenAt(menuOpen ? null : pathname)}
-            className="rounded-md p-2 text-blue-100 hover:bg-white/10"
+            className="rounded-md p-2 text-on-ink hover:bg-white/10"
             aria-expanded={menuOpen}
             aria-controls="menu-movil"
             aria-label={menuOpen ? 'Cerrar menú' : 'Abrir menú'}
@@ -85,7 +88,7 @@ export function AppLayout() {
           <div className="mx-auto max-w-6xl">
             <Suspense
               fallback={
-                <p role="status" className="flex items-center gap-2 text-slate-500">
+                <p role="status" className="flex items-center gap-2 text-muted">
                   <LoaderCircle className="size-4 animate-spin" aria-hidden="true" />
                   Cargando…
                 </p>

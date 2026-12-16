@@ -8,7 +8,9 @@ Aplicación web (React + TypeScript + Vite) que realiza todos los cálculos en e
 | Brayan Edgar Blanco Camacho | 219182965 | Métodos Numéricos · MV | Ramiro Burgoa |
 
 > La presentación del proyecto, con capturas y resultados, está en el [README principal](../README.md).
+> La documentación técnica y el manual de usuario están en [docs/DOCUMENTACION.md](docs/DOCUMENTACION.md) (también dentro de la aplicación).
 > El plan completo está en [docs/PLAN_DESARROLLO.md](docs/PLAN_DESARROLLO.md).
+> Aplicación publicada: https://metodos-numericos-app-seven.vercel.app
 
 ## Requisitos
 
@@ -65,4 +67,4 @@ Usa `-SkipVerify` (Windows) o `--skip-verify` (macOS/Linux) para instalar sin pr
 
 ## Tecnologías
 
-React, TypeScript, Vite, Tailwind CSS, Decimal.js, Plotly.js, KaTeX, React Router, Lucide React y Vitest.
+React, TypeScript, Vite, Tailwind CSS, Decimal.js, Plotly.js, KaTeX, marked, React Router, Lucide React, IBM Plex (tipografía) y Vitest.

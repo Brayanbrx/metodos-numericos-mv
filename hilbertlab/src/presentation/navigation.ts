@@ -13,7 +13,7 @@ export const NAV_ITEMS: readonly NavItem[] = [
   {
     path: '/',
     label: 'Inicio',
-    description: 'Presentación, objetivos y acceso a los módulos.',
+    description: 'Presentación y acceso a los módulos.',
     icon: House,
   },
   {

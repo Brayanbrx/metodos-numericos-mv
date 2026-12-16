@@ -1,0 +1,13 @@
+# Archivos de herramientas de IA (solo locales, no se suben)
+.claude/
+CLAUDE.md
+CLAUDE.local.md
+AGENTS.md
+.agents/
+.mcp.json
+.impeccable*
+.cursor/
+.cursorrules
+.github/copilot-instructions.md
+skills/
+*.skill

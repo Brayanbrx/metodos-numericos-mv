@@ -26,8 +26,8 @@ const MAX_EXAMPLE_SUBMATRIX = 5
 function Block({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section>
-      <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500">{title}</h3>
-      <div className="mt-2 text-slate-700">{children}</div>
+      <h3 className="text-xs font-semibold uppercase tracking-wide text-muted">{title}</h3>
+      <div className="mt-2 text-body">{children}</div>
     </section>
   )
 }
@@ -257,8 +257,8 @@ export function OperationProcedure(props: OperationProcedureProps) {
   return (
     <div className="space-y-5">
       <Block title="Fórmula">
-        <Tex block math={procedure.formula} className="text-blue-950" />
-        {procedure.formulaNote && <p className="mt-1 text-sm text-slate-600">{procedure.formulaNote}</p>}
+        <Tex block math={procedure.formula} className="text-ink" />
+        {procedure.formulaNote && <p className="mt-1 text-sm text-muted">{procedure.formulaNote}</p>}
       </Block>
       <Block title="Pasos">
         <ol className="list-decimal space-y-1.5 pl-5">
@@ -273,7 +273,7 @@ export function OperationProcedure(props: OperationProcedureProps) {
       <Block title="Complejidad">
         <p>
           <Tex math={procedure.complexity} />
-          {procedure.complexityNote && <span className="text-slate-600"> — {procedure.complexityNote}</span>}
+          {procedure.complexityNote && <span className="text-muted"> — {procedure.complexityNote}</span>}
         </p>
       </Block>
     </div>

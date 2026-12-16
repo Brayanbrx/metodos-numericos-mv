@@ -56,18 +56,18 @@ function ChartCard({
   table: ReactNode
 }) {
   return (
-    <figure className="rounded-lg border border-slate-200 bg-white">
+    <figure className="rounded-lg border border-line bg-white">
       <div className="flex flex-wrap items-end justify-between gap-4 px-5 pt-4">
         <figcaption>
-          <h2 className="text-lg font-semibold text-blue-950">{title}</h2>
-          <p className="mt-1 max-w-3xl text-sm text-slate-600">{description}</p>
+          <h2 className="text-lg font-semibold text-ink">{title}</h2>
+          <p className="mt-1 max-w-3xl text-sm text-muted">{description}</p>
         </figcaption>
         {controls}
       </div>
       <div className="px-2 pt-2" style={{ minHeight: height }}>
         <Suspense
           fallback={
-            <div className="grid place-items-center text-sm text-slate-500" style={{ height }}>
+            <div className="grid place-items-center text-sm text-muted" style={{ height }}>
               Cargando gráfico…
             </div>
           }
@@ -75,8 +75,8 @@ function ChartCard({
           {children}
         </Suspense>
       </div>
-      <details className="group border-t border-slate-200">
-        <summary className="flex cursor-pointer list-none items-center gap-2 px-5 py-3 text-sm font-medium text-blue-950 [&::-webkit-details-marker]:hidden">
+      <details className="group border-t border-line">
+        <summary className="flex cursor-pointer list-none items-center gap-2 px-5 py-3 text-sm font-medium text-ink [&::-webkit-details-marker]:hidden">
           <ChevronRight className="size-4 transition-transform group-open:rotate-90" aria-hidden="true" />
           Ver los datos en tabla
         </summary>
@@ -130,7 +130,7 @@ export function VisualizationPage() {
         description="Mapa de calor y superficie 3D de la matriz elegida, y la caída del determinante al aumentar el orden."
       />
 
-      <section aria-label="Parámetros" className="mb-8 rounded-lg border border-slate-200 bg-white p-4 sm:p-5">
+      <section aria-label="Parámetros" className="mb-10 border-y border-line py-4">
         <div className="flex flex-wrap items-end gap-x-8 gap-y-4">
           <NumberSelect label="Orden N" min={MIN_ORDER} max={MAX_ORDER} value={order} onChange={setOrder} />
           <Segmented legend="Matriz" options={KINDS} value={kind} onChange={setKind} />
@@ -184,11 +184,11 @@ export function VisualizationPage() {
             }
             height={400}
             table={
-              <div className="w-fit max-w-full overflow-x-auto rounded-lg border border-slate-200">
+              <div className="w-fit max-w-full overflow-x-auto rounded-lg border border-line">
                 <table className="border-collapse text-sm tabular-nums">
                   <caption className="sr-only">Determinante de Hₙ para N = 1 a 10</caption>
                   <thead>
-                    <tr className="bg-slate-50 text-slate-600">
+                    <tr className="bg-canvas text-muted">
                       <th scope="col" className="px-4 py-2 text-right font-medium">N</th>
                       <th scope="col" className="px-4 py-2 text-right font-medium">det(Hₙ) calculado</th>
                       <th scope="col" className="px-4 py-2 text-right font-medium">Valor exacto</th>
@@ -197,7 +197,7 @@ export function VisualizationPage() {
                   </thead>
                   <tbody>
                     {series.map((p) => (
-                      <tr key={p.order} className="border-t border-slate-100">
+                      <tr key={p.order} className="border-t border-line-soft">
                         <th scope="row" className="px-4 py-1.5 text-right font-normal">{p.order}</th>
                         <td className="px-4 py-1.5 text-right"><Tex math={formatDecimalTex(p.determinant, 6)} /></td>
                         <td className="px-4 py-1.5 text-right"><Tex math={fractionTex(p.exact)} /></td>

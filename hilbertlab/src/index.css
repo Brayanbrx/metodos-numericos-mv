@@ -1,5 +1,150 @@
 @import "tailwindcss";
 
+/*
+ * Paleta y tipografía de HilbertLab.
+ * Neutros con un leve tinte azul tinta (tono 255) y un único acento ladrillo,
+ * reservado para lo que hay que mirar primero (el orden N elegido, la amplificación del error).
+ * Los colores de estado (ámbar para advertencias, rojo para errores) siguen siendo los de Tailwind.
+ */
+@theme {
+  --font-sans: "IBM Plex Sans Variable", "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+
+  --color-ink: oklch(0.27 0.07 255);
+  --color-ink-2: oklch(0.37 0.09 255);
+  --color-on-ink: oklch(0.93 0.02 255);
+  --color-on-ink-muted: oklch(0.76 0.05 255);
+
+  --color-body: oklch(0.33 0.02 255);
+  --color-muted: oklch(0.47 0.02 255);
+
+  --color-canvas: oklch(0.985 0.003 255);
+  --color-wash: oklch(0.955 0.007 255);
+  --color-tint: oklch(0.945 0.025 255);
+
+  --color-line-soft: oklch(0.945 0.006 255);
+  --color-line: oklch(0.905 0.009 255);
+  --color-line-strong: oklch(0.82 0.014 255);
+
+  --color-accent: oklch(0.52 0.16 38);
+  --color-accent-on-ink: oklch(0.76 0.12 45);
+}
+
+@layer base {
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background: oklch(0.88 0.06 38);
+  }
+}
+
+/* Texto de la documentación, generado desde docs/DOCUMENTACION.md. */
+@layer components {
+  .doc {
+    color: var(--color-body);
+    line-height: 1.7;
+  }
+  .doc > * + * {
+    margin-top: 1rem;
+  }
+  .doc h2 {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-line);
+    font-size: 1.375rem;
+    font-weight: 600;
+    color: var(--color-ink);
+    scroll-margin-top: 1.5rem;
+  }
+  .doc h2:first-child {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+  .doc h3 {
+    margin-top: 2rem;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    color: var(--color-ink);
+    scroll-margin-top: 1.5rem;
+  }
+  .doc a {
+    color: var(--color-ink-2);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    overflow-wrap: anywhere;
+  }
+  .doc strong {
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+  .doc ul,
+  .doc ol {
+    padding-left: 1.25rem;
+  }
+  .doc ul {
+    list-style: disc;
+  }
+  .doc ol {
+    list-style: decimal;
+  }
+  .doc li + li {
+    margin-top: 0.375rem;
+  }
+  .doc code {
+    font-family: var(--font-mono);
+    font-size: 0.875em;
+    padding: 0.1em 0.3em;
+    border-radius: 0.25rem;
+    background: var(--color-wash);
+    color: var(--color-ink);
+  }
+  .doc pre {
+    overflow-x: auto;
+    padding: 0.875rem 1rem;
+    border: 1px solid var(--color-line);
+    border-radius: 0.5rem;
+    background: white;
+    font-size: 0.8125rem;
+    line-height: 1.55;
+  }
+  .doc pre code {
+    padding: 0;
+    background: none;
+    font-size: inherit;
+    color: var(--color-body);
+  }
+  .doc table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .doc th,
+  .doc td {
+    padding: 0.4rem 0.75rem;
+    border-bottom: 1px solid var(--color-line-soft);
+    text-align: left;
+    vertical-align: top;
+  }
+  .doc th {
+    border-bottom-color: var(--color-line);
+    font-weight: 500;
+    color: var(--color-muted);
+    white-space: nowrap;
+  }
+  .doc .doc-math {
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+}
+
 /* En pantallas estrechas las fórmulas en bloque usan el tamaño del texto para caber sin desplazarse. */
 @media (max-width: 639px) {
   .katex-display > .katex {

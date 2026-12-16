@@ -14,7 +14,7 @@ export function MatrixTable({ cells, label, highlight, diagonal = false }: Matri
 
   return (
     <div
-      className="w-fit max-w-full overflow-x-auto rounded-lg border border-slate-200 bg-white focus-visible:outline-2 focus-visible:outline-blue-900"
+      className="w-fit max-w-full overflow-x-auto rounded-lg border border-line bg-white focus-visible:outline-2 focus-visible:outline-ink-2"
       role="region"
       aria-label={label}
       tabIndex={0}
@@ -22,7 +22,7 @@ export function MatrixTable({ cells, label, highlight, diagonal = false }: Matri
       <table className="border-collapse font-mono text-sm tabular-nums">
         <caption className="sr-only">{label}</caption>
         <thead>
-          <tr className="bg-slate-50 text-xs text-slate-500">
+          <tr className="bg-canvas text-xs text-muted">
             <th scope="col" className="w-10 px-2 py-1.5 font-medium">
               <span className="sr-only">Fila \ columna</span>
             </th>
@@ -35,8 +35,8 @@ export function MatrixTable({ cells, label, highlight, diagonal = false }: Matri
         </thead>
         <tbody>
           {cells.map((row, i) => (
-            <tr key={i} className="border-t border-slate-100">
-              <th scope="row" className="bg-slate-50 px-2 py-1.5 text-center text-xs font-medium text-slate-500">
+            <tr key={i} className="border-t border-line-soft">
+              <th scope="row" className="bg-canvas px-2 py-1.5 text-center text-xs font-medium text-muted">
                 {i + 1}
               </th>
               {row.map((cell, j) => {
@@ -49,8 +49,8 @@ export function MatrixTable({ cells, label, highlight, diagonal = false }: Matri
                       isHighlight
                         ? 'bg-amber-100 font-semibold text-amber-950 outline-2 -outline-offset-2 outline-amber-400'
                         : isDiagonal
-                          ? 'bg-blue-50 text-blue-950'
-                          : 'text-slate-800'
+                          ? 'bg-tint text-ink'
+                          : 'text-body'
                     }`}
                   >
                     {cell}

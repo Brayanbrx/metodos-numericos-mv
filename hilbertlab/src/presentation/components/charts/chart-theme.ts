@@ -12,9 +12,10 @@ export const CHART = {
   grid: '#e7e7e7',
   axis: '#c2c2c2',
   series: '#257de0',
-  seriesStrong: '#0e3d7e',
-  font: 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif',
-  mono: 'ui-monospace, "Cascadia Mono", Consolas, monospace',
+  /** Acento de la interfaz (--color-accent): solo para el orden N seleccionado. */
+  highlight: '#b13c11',
+  font: '"IBM Plex Sans Variable", "IBM Plex Sans", system-ui, sans-serif',
+  mono: '"IBM Plex Mono", ui-monospace, Consolas, monospace',
 } as const
 
 export const SEQUENTIAL_SCALE: [number, string][] = [

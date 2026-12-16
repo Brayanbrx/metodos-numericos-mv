@@ -94,12 +94,22 @@ const SUPERSCRIPT: Record<string, string> = {
   '-': '⁻', '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹',
 }
 
-/** formatSignificant en texto plano legible: 2.2e-53 → 2.2 × 10⁻⁵³ (para títulos sin KaTeX). */
-export function formatSignificantText(value: Decimal, digits: number): string {
-  const [mantissa, exponent] = formatSignificant(value, digits).split('e')
+/** 2.2e-53 → 2.2 × 10⁻⁵³: notación científica en texto plano, sin KaTeX. */
+function scientificToText(text: string): string {
+  const [mantissa, exponent] = text.split('e')
   if (exponent === undefined) return mantissa
   const power = String(Number(exponent)).replace(/[-\d]/g, (c) => SUPERSCRIPT[c])
   return `${mantissa} × 10${power}`
+}
+
+/** formatSignificant en texto plano legible (para títulos y cifras sueltas). */
+export function formatSignificantText(value: Decimal, digits: number): string {
+  return scientificToText(formatSignificant(value, digits))
+}
+
+/** formatDecimal en texto plano legible: 1.65e-7 → 1.65 × 10⁻⁷. */
+export function formatDecimalText(value: Decimal, decimals: number): string {
+  return scientificToText(formatDecimal(value, decimals))
 }
 
 const SUBSCRIPT_DIGITS = '₀₁₂₃₄₅₆₇₈₉'

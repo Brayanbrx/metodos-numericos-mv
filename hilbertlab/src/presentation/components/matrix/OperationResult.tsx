@@ -16,15 +16,15 @@ interface OperationResultProps {
 
 function Scalar({ math, children }: { math: string; children?: ReactNode }) {
   return (
-    <div className="rounded-lg border border-slate-200 bg-white px-5 py-4">
-      <Tex math={math} block className="text-lg text-blue-950" />
-      {children && <div className="mt-2 text-sm text-slate-600">{children}</div>}
+    <div className="rounded-lg border border-line bg-white px-5 py-4">
+      <Tex math={math} block className="text-lg text-ink" />
+      {children && <div className="mt-2 text-sm text-muted">{children}</div>}
     </div>
   )
 }
 
 function Note({ children }: { children: ReactNode }) {
-  return <p className="mt-2 text-sm text-slate-500">{children}</p>
+  return <p className="mt-2 text-sm text-muted">{children}</p>
 }
 
 function Unavailable({ children }: { children: ReactNode }) {
@@ -115,13 +115,13 @@ export function OperationResult({ calc, operation, format, decimals }: Operation
       return (
         <div className="space-y-5">
           <div>
-            <h3 className="mb-2 text-sm font-semibold text-slate-700">
+            <h3 className="mb-2 text-sm font-semibold text-body">
               P = {H} · {H}⁻¹ (valores calculados, sin forzar a 0 o 1)
             </h3>
             <MatrixTable label={`Producto ${H} por su inversa`} cells={formatMatrix(calc.product, decimals)} diagonal />
           </div>
           <div>
-            <h3 className="mb-2 text-sm font-semibold text-slate-700">E = P − I (desviación respecto a la identidad)</h3>
+            <h3 className="mb-2 text-sm font-semibold text-body">E = P − I (desviación respecto a la identidad)</h3>
             <MatrixTable label="Diferencia entre el producto y la identidad" cells={formatMatrix(calc.difference, decimals)} />
           </div>
           <Scalar math={String.raw`r = \lVert P - I \rVert_\infty \approx ${formatDecimalTex(calc.residual, Math.min(decimals, 6))}`}>

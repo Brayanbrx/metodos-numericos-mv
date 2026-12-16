@@ -34,11 +34,11 @@ export function CalculatorPage() {
       ) : (
         <>
           <section aria-labelledby="matriz-original" className="mb-10">
-            <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-              <h2 id="matriz-original" className="text-lg font-semibold text-blue-950">
+            <div className="mb-3 flex flex-wrap items-baseline gap-x-6 gap-y-1">
+              <h2 id="matriz-original" className="text-lg font-semibold text-ink">
                 Matriz de Hilbert H{subscript(result.value.order)}
               </h2>
-              <Tex math={String.raw`H_{ij} = \frac{1}{i+j-1}`} className="text-slate-700" />
+              <Tex math={String.raw`H_{ij} = \frac{1}{i+j-1}`} className="text-body" />
             </div>
             <MatrixTable
               label={`Matriz de Hilbert H${subscript(result.value.order)}`}
@@ -52,7 +52,7 @@ export function CalculatorPage() {
           </section>
 
           <section aria-labelledby="operaciones">
-            <h2 id="operaciones" className="mb-3 text-lg font-semibold text-blue-950">
+            <h2 id="operaciones" className="mb-3 text-lg font-semibold text-ink">
               Operaciones
             </h2>
             <div role="group" aria-label="Operación" className="mb-5 flex flex-wrap gap-2">
@@ -62,10 +62,10 @@ export function CalculatorPage() {
                   type="button"
                   aria-pressed={operation === id}
                   onClick={() => setOperation(id)}
-                  className={`rounded-full border px-4 py-1.5 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-900 ${
+                  className={`rounded-md border px-3.5 py-1.5 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-2 ${
                     operation === id
-                      ? 'border-blue-950 bg-blue-950 text-white'
-                      : 'border-slate-300 bg-white text-slate-700 hover:border-blue-900 hover:text-blue-950'
+                      ? 'border-ink bg-ink text-white'
+                      : 'border-line-strong bg-white text-body hover:border-ink-2 hover:text-ink'
                   }`}
                 >
                   {label}
@@ -97,13 +97,13 @@ export function CalculatorPage() {
             <details
               open={showProcedure}
               onToggle={(event) => setShowProcedure(event.currentTarget.open)}
-              className="group mt-6 rounded-lg border border-slate-200 bg-white"
+              className="group mt-6 rounded-lg border border-line bg-white"
             >
-              <summary className="flex cursor-pointer list-none items-center gap-2 px-5 py-3 font-medium text-blue-950 [&::-webkit-details-marker]:hidden">
+              <summary className="flex cursor-pointer list-none items-center gap-2 px-5 py-3 font-medium text-ink [&::-webkit-details-marker]:hidden">
                 <ChevronRight className="size-4 transition-transform group-open:rotate-90" aria-hidden="true" />
                 Procedimiento
               </summary>
-              <div className="border-t border-slate-200 px-5 py-4">
+              <div className="border-t border-line px-5 py-4">
                 <OperationProcedure calc={result.value} operation={operation} decimals={displayDecimals} />
               </div>
             </details>

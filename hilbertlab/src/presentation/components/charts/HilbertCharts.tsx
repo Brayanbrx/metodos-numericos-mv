@@ -163,7 +163,7 @@ export function DeterminantChart({ series, current }: { series: DeterminantPoint
       x: [selected.order],
       y: [selected.determinant.toNumber()],
       hoverinfo: 'skip',
-      marker: { color: CHART.seriesStrong, size: 13, line: { color: CHART.surface, width: 2 } },
+      marker: { color: CHART.highlight, size: 13, line: { color: CHART.surface, width: 2 } },
       showlegend: false,
     })
   }

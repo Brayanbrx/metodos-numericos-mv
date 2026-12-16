@@ -3,6 +3,7 @@ import { RefDecimal } from '../src/domain/decimal'
 import {
   formatDecimal,
   formatDecimalTex,
+  formatDecimalText,
   formatFraction,
   formatSignificant,
   formatSignificantTex,
@@ -68,6 +69,8 @@ describe('cifras significativas', () => {
     expect(formatSignificantText(d('2.1641792264e-53'), 2)).toBe('2.2 × 10⁻⁵³')
     expect(formatSignificantText(d('1'), 2)).toBe('1')
     expect(formatSignificantText(d('3.5e13'), 2)).toBe('3.5 × 10¹³')
+    expect(formatDecimalText(d('1.6534391534e-7'), 6)).toBe('1.653439 × 10⁻⁷')
+    expect(formatDecimalText(d('0.25'), 4)).toBe('0.2500')
   })
 
   it('versión TeX', () => {
