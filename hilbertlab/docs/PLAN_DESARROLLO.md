@@ -483,10 +483,10 @@ El objetivo es completar una primera versión funcional con aproximadamente 13 h
 ### F0 — Configuración y arquitectura (1 hora)
 
 - [ ] Crear repositorio GitHub `HilbertLab`.
-- [ ] Inicializar React + TypeScript + Vite.
-- [ ] Instalar y configurar las dependencias seleccionadas.
-- [ ] Crear estructura de carpetas, rutas y layout inicial.
-- [ ] Configurar scripts de prueba, compilación y lint.
+- [x] Inicializar React + TypeScript + Vite.
+- [x] Instalar y configurar las dependencias seleccionadas.
+- [x] Crear estructura de carpetas, rutas y layout inicial.
+- [x] Configurar scripts de prueba, compilación y lint.
 
 **Entregable:** proyecto ejecutable localmente con las cinco rutas base.
 
