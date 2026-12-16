@@ -489,7 +489,7 @@ El objetivo es completar una primera versión funcional con aproximadamente 13 h
 
 ### F0 — Configuración y arquitectura (1 hora)
 
-- [x] Crear repositorio GitHub: se usa `Metodos-Numericos`, con la aplicación en la carpeta `hilbertlab/`.
+- [x] Crear repositorio GitHub: se usa `metodos-numericos`, con la aplicación en la carpeta `hilbertlab/`.
 - [x] Inicializar React + TypeScript + Vite.
 - [x] Instalar y configurar las dependencias seleccionadas.
 - [x] Crear estructura de carpetas, rutas y layout inicial.
@@ -708,7 +708,7 @@ Se propone el plan Free. El costo previsto de alojamiento es 0 USD si el recurso
 | Nombre | `hilbertlab` (ajustar si no está disponible) |
 | Plan | Free |
 | Origen | GitHub |
-| Repositorio | `Metodos-Numericos` |
+| Repositorio | `metodos-numericos` |
 | Rama | `main` |
 | Build preset | Custom |
 | App location | `/hilbertlab` (la aplicación está en una subcarpeta del repositorio) |

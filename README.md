@@ -133,8 +133,8 @@ La tolerancia exigida es 10⁻²⁰. Los errores reales quedaron muy por debajo:
 Se necesita [Node.js](https://nodejs.org) **22.12 o superior**.
 
 ```bash
-git clone https://github.com/Brayanbrx/Metodos-Numericos.git
-cd Metodos-Numericos/hilbertlab
+git clone https://github.com/Brayanbrx/metodos-numericos.git
+cd metodos-numericos/hilbertlab
 npm ci          # instala las dependencias
 npm run dev     # abre http://localhost:5173
 ```
