@@ -2,6 +2,7 @@ import { Suspense, useState } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { LoaderCircle, Menu, Sigma, X } from 'lucide-react'
 import { NAV_ITEMS } from '../../navigation'
+import { CreditsBar } from './CreditsBar'
 
 function Brand() {
   return (
@@ -78,20 +79,23 @@ export function AppLayout() {
         )}
       </header>
 
-      <main className="min-w-0 flex-1 px-4 py-6 sm:px-8 lg:py-10">
-        <div className="mx-auto max-w-6xl">
-          <Suspense
-            fallback={
-              <p role="status" className="flex items-center gap-2 text-slate-500">
-                <LoaderCircle className="size-4 animate-spin" aria-hidden="true" />
-                Cargando…
-              </p>
-            }
-          >
-            <Outlet />
-          </Suspense>
-        </div>
-      </main>
+      <div className="min-w-0 flex-1">
+        <CreditsBar />
+        <main className="px-4 py-6 sm:px-8 lg:py-10">
+          <div className="mx-auto max-w-6xl">
+            <Suspense
+              fallback={
+                <p role="status" className="flex items-center gap-2 text-slate-500">
+                  <LoaderCircle className="size-4 animate-spin" aria-hidden="true" />
+                  Cargando…
+                </p>
+              }
+            >
+              <Outlet />
+            </Suspense>
+          </div>
+        </main>
+      </div>
     </div>
   )
 }

@@ -1,9 +1,14 @@
-# HilbertLab
+# HilbertLab — instalación y comandos
 
 Simulador gráfico para el cálculo y análisis numérico de matrices de Hilbert de orden N × N.
 Aplicación web (React + TypeScript + Vite) que realiza todos los cálculos en el navegador.
 
-> Proyecto en desarrollo. El plan completo está en [docs/PLAN_DESARROLLO.md](docs/PLAN_DESARROLLO.md).
+| Estudiante | Código | Materia | Docente |
+|---|---|---|---|
+| Brayan Edgar Blanco Camacho | 219182965 | Métodos Numéricos · MV | Ramiro Burgoa |
+
+> La presentación del proyecto, con capturas y resultados, está en el [README principal](../README.md).
+> El plan completo está en [docs/PLAN_DESARROLLO.md](docs/PLAN_DESARROLLO.md).
 
 ## Requisitos
 
