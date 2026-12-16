@@ -146,6 +146,7 @@ HilbertLab/
 │   │   ├── hilbert.ts
 │   │   ├── determinant.ts
 │   │   ├── operations.ts
+│   │   ├── cofactors.ts
 │   │   ├── inverse.ts
 │   │   └── numerical-analysis.ts
 │   ├── application/
@@ -494,12 +495,12 @@ El objetivo es completar una primera versión funcional con aproximadamente 13 h
 
 ### F1 — Motor matemático (3 horas)
 
-- [ ] Configurar Decimal.js y los tipos matriciales.
-- [ ] Implementar generación de Hilbert y operaciones básicas.
-- [ ] Implementar determinante por eliminación gaussiana con pivoteo.
-- [ ] Implementar menores, cofactores, adjunta e inversa.
-- [ ] Implementar producto, identidad y residuo.
-- [ ] Implementar referencias exactas específicas de Hilbert y validar N=1, 2, 3 y 4.
+- [x] Configurar Decimal.js y los tipos matriciales.
+- [x] Implementar generación de Hilbert y operaciones básicas.
+- [x] Implementar determinante por eliminación gaussiana con pivoteo.
+- [x] Implementar menores, cofactores, adjunta e inversa.
+- [x] Implementar producto, identidad y residuo.
+- [x] Implementar referencias exactas específicas de Hilbert y validar N=1, 2, 3 y 4.
 
 **Entregable:** motor matemático independiente con pruebas iniciales.
 
