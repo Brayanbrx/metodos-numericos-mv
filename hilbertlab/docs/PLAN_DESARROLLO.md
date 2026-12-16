@@ -12,7 +12,7 @@
 | Arquitectura | Clean Architecture simplificada, tres capas |
 | Despliegue | Azure Static Web Apps (plan Free, sujeto a disponibilidad y cuotas) |
 | Esfuerzo estimado | 13 horas efectivas, aproximadamente 3 jornadas |
-| Estado | En desarrollo: F0, F1 y F2 completadas; siguiente fase F3 |
+| Estado | En desarrollo: F0 a F3 completadas; siguiente fase F4 |
 
 ## 1. Descripción y justificación
 
@@ -151,9 +151,12 @@ HilbertLab/
 │   │   └── numerical-analysis.ts
 │   ├── application/
 │   │   ├── calculate-matrix.ts
-│   │   └── analyze-precision.ts
+│   │   ├── analyze-precision.ts
+│   │   ├── visualization-data.ts
+│   │   └── limits.ts
 │   ├── presentation/
 │   │   ├── components/
+│   │   │   ├── controls/
 │   │   │   ├── layout/
 │   │   │   ├── math/
 │   │   │   ├── matrix/
@@ -486,7 +489,7 @@ El objetivo es completar una primera versión funcional con aproximadamente 13 h
 
 ### F0 — Configuración y arquitectura (1 hora)
 
-- [ ] Crear repositorio GitHub `HilbertLab`.
+- [x] Crear repositorio GitHub: se usa `Metodos-Numericos`, con la aplicación en la carpeta `hilbertlab/`.
 - [x] Inicializar React + TypeScript + Vite.
 - [x] Instalar y configurar las dependencias seleccionadas.
 - [x] Crear estructura de carpetas, rutas y layout inicial.
@@ -523,12 +526,12 @@ El objetivo es completar una primera versión funcional con aproximadamente 13 h
 
 ### F3 — Gráficos y análisis numérico (3 horas)
 
-- [ ] Implementar mapa de calor y superficie 3D.
-- [ ] Implementar curva de determinante frente a N.
-- [ ] Implementar redondeo y truncamiento de entradas.
-- [ ] Calcular errores, norma infinito y condicionamiento.
-- [ ] Manejar singularidad y casos numéricamente dudosos.
-- [ ] Integrar páginas de visualización y análisis.
+- [x] Implementar mapa de calor y superficie 3D.
+- [x] Implementar curva de determinante frente a N.
+- [x] Implementar redondeo y truncamiento de entradas.
+- [x] Calcular errores, norma infinito y condicionamiento.
+- [x] Manejar singularidad y casos numéricamente dudosos.
+- [x] Integrar páginas de visualización y análisis.
 
 **Entregable:** tres gráficos y experimento numérico funcional.
 
@@ -705,10 +708,10 @@ Se propone el plan Free. El costo previsto de alojamiento es 0 USD si el recurso
 | Nombre | `hilbertlab` (ajustar si no está disponible) |
 | Plan | Free |
 | Origen | GitHub |
-| Repositorio | `HilbertLab` |
+| Repositorio | `Metodos-Numericos` |
 | Rama | `main` |
 | Build preset | Custom |
-| App location | `/` |
+| App location | `/hilbertlab` (la aplicación está en una subcarpeta del repositorio) |
 | API location | Vacío |
 | Output location | `dist` |
 
@@ -803,4 +806,4 @@ Consultar estas referencias durante la implementación y completar la bibliograf
 - La estimación de 13 horas es orientativa. Si la configuración de dependencias o el acceso a Azure requiere trabajo adicional, ajustar el cronograma sin reducir los controles matemáticos esenciales.
 - Las versiones exactas de las dependencias, la disponibilidad del plan gratuito, la URL de producción y los resultados de pruebas aún no se han verificado: se definirán durante las fases correspondientes.
 
-**Siguiente acción:** comenzar la F3 (gráficos y análisis numérico) y utilizar sus criterios de cierre para avanzar fase por fase.
+**Siguiente acción:** comenzar la F4 (documentación y pruebas finales) y utilizar sus criterios de cierre para avanzar fase por fase.

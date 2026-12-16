@@ -12,8 +12,12 @@ export interface Fraction {
   denominator: bigint
 }
 
+/** Aproximación de las entradas: redondeo (ROUND_HALF_UP) o truncamiento (ROUND_DOWN). */
+export type ApproximationMode = 'round' | 'truncate'
+
 export type MatrixErrorCode =
   | 'INVALID_ORDER'
+  | 'INVALID_DECIMALS'
   | 'NOT_SQUARE'
   | 'DIMENSION_MISMATCH'
   | 'INDEX_OUT_OF_RANGE'

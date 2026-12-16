@@ -10,6 +10,7 @@ import {
 } from '../domain/hilbert'
 import { checkInverse, inverse } from '../domain/inverse'
 import { MatrixError, type Fraction, type Matrix, type ReadonlyMatrix } from '../domain/matrix.types'
+import { conditionNumber } from '../domain/numerical-analysis'
 import { transpose } from '../domain/operations'
 
 export { DEFAULT_ORDER, MAX_ORDER, MIN_ORDER } from '../domain/limits'
@@ -32,7 +33,17 @@ export interface OperationsResult {
   difference: Matrix | null
   /** r = ‖A · A⁻¹ − I‖∞ */
   residual: Decimal | null
+  /** κ∞(A) = ‖A‖∞ · ‖A⁻¹‖∞; null sin inversa. */
+  conditionNumber: Decimal | null
   warnings: string[]
+}
+
+export interface OperationsOptions {
+  /**
+   * La matriz ya se sabe singular por un cálculo exacto: no se intenta invertir aunque el
+   * determinante decimal salga distinto de cero por efecto del redondeo.
+   */
+  singular?: boolean
 }
 
 export interface HilbertReference {
@@ -58,13 +69,15 @@ export type CalculationResult =
  * reutilizando cada resultado intermedio: los cofactores se calculan una sola vez.
  * Sirve para la matriz de referencia y, en la F3, para la matriz aproximada.
  */
-export function calculateOperations(matrix: ReadonlyMatrix): OperationsResult {
+export function calculateOperations(matrix: ReadonlyMatrix, options: OperationsOptions = {}): OperationsResult {
   const det = determinantDetailed(matrix)
   const transposed = transpose(matrix)
   const minors = minorMatrix(matrix)
   const cofactors = cofactorsFromMinors(minors)
   const adj = adjugate(cofactors)
-  const inv = inverse(matrix, { determinant: det.value, adjugate: adj })
+  const inv = options.singular
+    ? ({ ok: false, reason: 'singular' } as const)
+    : inverse(matrix, { determinant: det.value, adjugate: adj })
   const check = inv.ok ? checkInverse(matrix, inv.inverse) : null
 
   const warnings: string[] = []
@@ -74,7 +87,7 @@ export function calculateOperations(matrix: ReadonlyMatrix): OperationsResult {
     )
   }
   if (!inv.ok) {
-    warnings.push('El determinante calculado es cero: la matriz es singular y no tiene inversa.')
+    warnings.push('La matriz es singular: no tiene inversa.')
   }
 
   return {
@@ -89,6 +102,7 @@ export function calculateOperations(matrix: ReadonlyMatrix): OperationsResult {
     product: check?.product ?? null,
     difference: check?.difference ?? null,
     residual: check?.residual ?? null,
+    conditionNumber: inv.ok ? conditionNumber(matrix, inv.inverse) : null,
     warnings,
   }
 }

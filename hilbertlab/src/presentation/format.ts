@@ -32,13 +32,42 @@ function trimMantissa(scientific: string): string {
 
 /** Igual que formatDecimal, pero en notación TeX: 1.65e-7 → 1.65 \times 10^{-7}. */
 export function formatDecimalTex(value: Decimal, decimals: number): string {
-  const text = formatDecimal(value, decimals)
+  return scientificToTex(formatDecimal(value, decimals))
+}
+
+/**
+ * Formatea con `digits` cifras significativas, para métricas (errores, número de condición).
+ * Usa notación científica fuera de [10⁻³, 10⁶).
+ */
+export function formatSignificant(value: Decimal, digits: number): string {
+  if (value.isZero()) return '0'
+  const abs = value.abs()
+  if (abs.lessThan('1e-3') || abs.greaterThanOrEqualTo('1e6')) {
+    return trimMantissa(value.toExponential(digits - 1))
+  }
+  return value.toSignificantDigits(digits).toFixed()
+}
+
+/** formatSignificant en notación TeX. */
+export function formatSignificantTex(value: Decimal, digits: number): string {
+  return scientificToTex(formatSignificant(value, digits))
+}
+
+function scientificToTex(text: string): string {
   const [mantissa, exponent] = text.split('e')
   return exponent === undefined ? mantissa : `${mantissa} \\times 10^{${Number(exponent)}}`
 }
 
 export function formatMatrix(matrix: ReadonlyMatrix, decimals: number): string[][] {
   return matrix.map((row) => row.map((value) => formatDecimal(value, decimals)))
+}
+
+/**
+ * Notación fija con exactamente `decimals` decimales, para valores que ya tienen esa cantidad
+ * de decimales (las entradas de Ĥ): no se pierde información y un cero real se muestra como 0.0.
+ */
+export function formatFixedMatrix(matrix: ReadonlyMatrix, decimals: number): string[][] {
+  return matrix.map((row) => row.map((value) => value.toFixed(decimals)))
 }
 
 export function formatFraction({ numerator, denominator }: Fraction): string {
@@ -59,6 +88,18 @@ export function formatFractionMatrix(fractions: readonly (readonly Fraction[])[]
 /** Matriz entre paréntesis en TeX a partir de celdas ya formateadas en TeX. */
 export function matrixTex(cells: readonly (readonly string[])[]): string {
   return `\\begin{pmatrix} ${cells.map((row) => row.join(' & ')).join(' \\\\ ')} \\end{pmatrix}`
+}
+
+const SUPERSCRIPT: Record<string, string> = {
+  '-': '⁻', '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹',
+}
+
+/** formatSignificant en texto plano legible: 2.2e-53 → 2.2 × 10⁻⁵³ (para títulos sin KaTeX). */
+export function formatSignificantText(value: Decimal, digits: number): string {
+  const [mantissa, exponent] = formatSignificant(value, digits).split('e')
+  if (exponent === undefined) return mantissa
+  const power = String(Number(exponent)).replace(/[-\d]/g, (c) => SUPERSCRIPT[c])
+  return `${mantissa} × 10${power}`
 }
 
 const SUBSCRIPT_DIGITS = '₀₁₂₃₄₅₆₇₈₉'

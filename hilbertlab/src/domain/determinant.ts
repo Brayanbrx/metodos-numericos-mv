@@ -1,6 +1,6 @@
 import type Decimal from 'decimal.js'
 import { decimalConstructorOf } from './decimal'
-import type { ReadonlyMatrix } from './matrix.types'
+import { MatrixError, type ReadonlyMatrix } from './matrix.types'
 import { assertSquare, copyMatrix } from './operations'
 
 /**
@@ -85,4 +85,38 @@ export function determinantDetailed(matrix: ReadonlyMatrix): DeterminantResult {
 /** Determinante por eliminación gaussiana con pivoteo parcial. */
 export function determinant(matrix: ReadonlyMatrix): Decimal {
   return determinantDetailed(matrix).value
+}
+
+/**
+ * Determinante exacto de una matriz de enteros por eliminación fraccionaria de Bareiss (plan, sección 7.4).
+ * Todas las divisiones son exactas, así que el resultado no tiene error de redondeo: sirve para
+ * confirmar o descartar la singularidad de una matriz aproximada escalada a enteros. O(n³) operaciones BigInt.
+ */
+export function exactIntegerDeterminant(matrix: readonly (readonly bigint[])[]): bigint {
+  const n = matrix.length
+  if (matrix.some((row) => row.length !== n)) {
+    throw new MatrixError('NOT_SQUARE', 'La matriz debe ser cuadrada.')
+  }
+  if (n === 0) return 1n
+
+  const a = matrix.map((row) => [...row])
+  let sign = 1n
+  let previousPivot = 1n
+
+  for (let k = 0; k < n - 1; k++) {
+    if (a[k][k] === 0n) {
+      const p = a.findIndex((row, i) => i > k && row[k] !== 0n)
+      if (p === -1) return 0n
+      ;[a[p], a[k]] = [a[k], a[p]]
+      sign = -sign
+    }
+    for (let i = k + 1; i < n; i++) {
+      for (let j = k + 1; j < n; j++) {
+        a[i][j] = (a[i][j] * a[k][k] - a[i][k] * a[k][j]) / previousPivot
+      }
+    }
+    previousPivot = a[k][k]
+  }
+
+  return sign * a[n - 1][n - 1]
 }

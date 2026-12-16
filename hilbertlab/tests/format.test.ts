@@ -4,6 +4,9 @@ import {
   formatDecimal,
   formatDecimalTex,
   formatFraction,
+  formatSignificant,
+  formatSignificantTex,
+  formatSignificantText,
   fractionTex,
   matrixTex,
   subscript,
@@ -45,6 +48,30 @@ describe('formato decimal', () => {
   it('versión TeX con potencia de 10', () => {
     expect(formatDecimalTex(d('1.6534391534e-7'), 3)).toBe('1.653 \\times 10^{-7}')
     expect(formatDecimalTex(d('0.25'), 2)).toBe('0.25')
+  })
+})
+
+describe('cifras significativas', () => {
+  it('notación fija en [10⁻³, 10⁶)', () => {
+    expect(formatSignificant(d('28375'), 5)).toBe('28375')
+    expect(formatSignificant(d('100'), 4)).toBe('100')
+    expect(formatSignificant(d('0.0123456'), 3)).toBe('0.0123')
+  })
+
+  it('notación científica fuera de ese rango', () => {
+    expect(formatSignificant(d('0.000775123'), 3)).toBe('7.75e-4')
+    expect(formatSignificant(d('35356847610517.3'), 4)).toBe('3.536e+13')
+    expect(formatSignificant(d('0'), 4)).toBe('0')
+  })
+
+  it('texto plano con superíndices', () => {
+    expect(formatSignificantText(d('2.1641792264e-53'), 2)).toBe('2.2 × 10⁻⁵³')
+    expect(formatSignificantText(d('1'), 2)).toBe('1')
+    expect(formatSignificantText(d('3.5e13'), 2)).toBe('3.5 × 10¹³')
+  })
+
+  it('versión TeX', () => {
+    expect(formatSignificantTex(d('0.000775'), 3)).toBe('7.75 \\times 10^{-4}')
   })
 })
 
