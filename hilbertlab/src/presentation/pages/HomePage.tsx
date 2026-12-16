@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import { NAV_ITEMS } from '../navigation'
 import { PageHeader } from '../components/layout/PageHeader'
+import { Tex } from '../components/math/Tex'
 
 const OBJECTIVES = [
   'Generar matrices de Hilbert de orden N × N (1 a 10).',
@@ -18,9 +19,10 @@ export function HomePage() {
         title="HilbertLab"
         description="Simulador gráfico para el cálculo y análisis numérico de matrices de Hilbert. Todos los cálculos se realizan en tu navegador con aritmética decimal de alta precisión."
       >
-        <p className="mt-4 font-mono text-lg text-blue-950">
-          H<sub>ij</sub> = 1 / (i + j − 1)
-        </p>
+        <Tex
+          math={String.raw`H_{ij} = \frac{1}{i+j-1}, \qquad 1 \le i, j \le n`}
+          className="mt-4 block text-lg text-blue-950"
+        />
       </PageHeader>
 
       <section className="mb-10">

@@ -12,7 +12,7 @@
 | Arquitectura | Clean Architecture simplificada, tres capas |
 | Despliegue | Azure Static Web Apps (plan Free, sujeto a disponibilidad y cuotas) |
 | Esfuerzo estimado | 13 horas efectivas, aproximadamente 3 jornadas |
-| Estado | Planificación para iniciar el desarrollo |
+| Estado | En desarrollo: F0, F1 y F2 completadas; siguiente fase F3 |
 
 ## 1. Descripción y justificación
 
@@ -155,9 +155,12 @@ HilbertLab/
 │   ├── presentation/
 │   │   ├── components/
 │   │   │   ├── layout/
+│   │   │   ├── math/
 │   │   │   ├── matrix/
 │   │   │   └── charts/
 │   │   ├── hooks/
+│   │   ├── state/
+│   │   ├── format.ts
 │   │   └── pages/
 │   │       ├── HomePage.tsx
 │   │       ├── CalculatorPage.tsx
@@ -508,11 +511,11 @@ El objetivo es completar una primera versión funcional con aproximadamente 13 h
 
 ### F2 — Interfaz gráfica (2,5 horas)
 
-- [ ] Construir inicio, navegación y layout responsive.
-- [ ] Implementar selector de N y formato de visualización.
-- [ ] Mostrar matrices, resultados y selección de operaciones.
-- [ ] Presentar procedimientos con KaTeX y ejemplos breves.
-- [ ] Integrar casos de uso y estados de error.
+- [x] Construir inicio, navegación y layout responsive.
+- [x] Implementar selector de N y formato de visualización.
+- [x] Mostrar matrices, resultados y selección de operaciones.
+- [x] Presentar procedimientos con KaTeX y ejemplos breves.
+- [x] Integrar casos de uso y estados de error.
 
 **Entregable:** calculadora matricial navegable y funcional.
 
@@ -657,8 +660,8 @@ Ejecutar en un entorno con Node.js LTS compatible con las dependencias elegidas,
 npm create vite@latest hilbertlab -- --template react-ts
 cd hilbertlab
 npm install
-npm install decimal.js plotly.js react-plotly.js katex react-router-dom lucide-react
-npm install -D tailwindcss @tailwindcss/vite vitest @types/plotly.js @types/react-plotly.js @types/katex
+npm install decimal.js plotly.js-dist-min react-plotly.js katex react-router-dom lucide-react
+npm install -D tailwindcss @tailwindcss/vite vitest oxlint @types/react-plotly.js @types/katex @types/node
 ```
 
 Configurar Tailwind para Vite según la versión instalada (la selección anterior corresponde al enfoque con plugin de Vite). Agregar `tailwindcss()` junto a `react()` en `vite.config.ts` y `@import "tailwindcss";` en el CSS principal. Importar el CSS de KaTeX una sola vez en el punto de entrada. Si se selecciona un renderizador Markdown, instalarlo durante la fase de documentación junto con los plugins de fórmulas compatibles.
@@ -684,7 +687,7 @@ npm run build
 npm run preview
 ```
 
-No fijar versiones arbitrarias sin comprobar compatibilidad. Registrar las versiones instaladas en `package-lock.json` y definir la versión de Node en `.nvmrc` o equivalente. Los comandos de instalación son una guía inicial; no se han ejecutado en el proyecto aún.
+No fijar versiones arbitrarias sin comprobar compatibilidad. Registrar las versiones instaladas en `package-lock.json` y definir la versión de Node en `.nvmrc` o equivalente. Estos comandos se ejecutaron en la F0; se usa `plotly.js-dist-min` (compilación minificada de Plotly.js) y oxlint como linter. Para instalar el proyecto ya creado basta con `npm ci`.
 
 ## 15. Despliegue en Microsoft Azure
 
@@ -771,7 +774,7 @@ Pregunta clave: ¿por qué usar una matriz de Hilbert? Porque permite estudiar l
 - [ ] README con instrucciones de instalación y ejecución.
 - [ ] Aplicación pública en Azure con URL verificada.
 
-No considerar terminada la versión 1.0 hasta que las pruebas y el despliegue hayan sido comprobados. Las fases y casillas del presente documento son pendientes de ejecución, no resultados ya obtenidos.
+No considerar terminada la versión 1.0 hasta que las pruebas y el despliegue hayan sido comprobados. Las casillas marcadas en la sección 11 corresponden a tareas completadas y verificadas; las demás siguen pendientes.
 
 ## 18. Referencias iniciales
 
@@ -800,4 +803,4 @@ Consultar estas referencias durante la implementación y completar la bibliograf
 - La estimación de 13 horas es orientativa. Si la configuración de dependencias o el acceso a Azure requiere trabajo adicional, ajustar el cronograma sin reducir los controles matemáticos esenciales.
 - Las versiones exactas de las dependencias, la disponibilidad del plan gratuito, la URL de producción y los resultados de pruebas aún no se han verificado: se definirán durante las fases correspondientes.
 
-**Siguiente acción:** comenzar por F0, conservar este documento como `docs/PLAN_DESARROLLO.md` y utilizar sus criterios de cierre para avanzar fase por fase.
+**Siguiente acción:** comenzar la F3 (gráficos y análisis numérico) y utilizar sus criterios de cierre para avanzar fase por fase.

@@ -1,1 +1,8 @@
 @import "tailwindcss";
+
+/* En pantallas estrechas las fórmulas en bloque usan el tamaño del texto para caber sin desplazarse. */
+@media (max-width: 639px) {
+  .katex-display > .katex {
+    font-size: 1em;
+  }
+}

@@ -1,9 +1,8 @@
 import { RefDecimal, type DecimalConstructor } from './decimal'
+import { MAX_ORDER, MIN_ORDER } from './limits'
 import { MatrixError, type Fraction, type Matrix } from './matrix.types'
 
-export const MIN_ORDER = 1
-export const MAX_ORDER = 10
-export const DEFAULT_ORDER = 4
+export { DEFAULT_ORDER, MAX_ORDER, MIN_ORDER } from './limits'
 
 /** Acepta solamente enteros entre MIN_ORDER y MAX_ORDER. */
 export function validateOrder(n: number): void {
